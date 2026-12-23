@@ -47,3 +47,23 @@ sync *args: (build "--cleanDestinationDir")
 # Show what sync would transfer without changing the remote; takes the same extra args
 sync-dryrun *args:
     @just sync --dry-run "$@"
+
+# Tag main and push the tag, which makes CI build a GitHub release, e.g. just release v1.0.2; with no version, lists previous ones
+release version="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    die() { echo "error: $1" >&2; exit 1; }
+    if [[ -z "$1" ]]; then
+        git fetch --quiet --tags origin || echo "warning: could not fetch tags, showing local ones" >&2
+        echo "Previous releases, newest first:"
+        git tag --list 'v*' --sort=-version:refname --format='  %(refname:short)  %(creatordate:short)' | head -n 10
+        echo "Usage: just release vX.Y.Z"
+        exit 0
+    fi
+    [[ "$1" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "version must look like v1.2.3"
+    [[ "$(git branch --show-current)" == main ]] || die "not on main"
+    [[ -z "$(git status --porcelain)" ]] || die "working tree is not clean"
+    git fetch origin main
+    [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || die "main is not in sync with origin/main"
+    git tag -a "$1" -m "$1"
+    git push origin "$1"
