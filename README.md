@@ -32,11 +32,54 @@ cd uberhip-hugo
 git submodule update --init --recursive # needed when you reclone your repo (submodules may not get cloned automatically)
 ```
 
+## Custom Styles
+
+These are additions on top of the PaperMod theme. They live in this repo rather
+than in `themes/PaperMod`, so theme updates won't overwrite them.
+
+### Callouts
+
+Callout boxes use the GitHub-style alert syntax:
+
+```markdown
+> [!NOTE]
+> Useful information that readers should know, even when skimming.
+
+> [!WARNING] Custom title
+> Text after the type replaces the default title.
+```
+
+| Type        | Color  | Use for                                       |
+| ----------- | ------ | --------------------------------------------- |
+| `NOTE`      | Blue   | Useful information, asides                    |
+| `TIP`       | Green  | Helpful advice                                |
+| `IMPORTANT` | Purple | Key information readers need                  |
+| `WARNING`   | Amber  | Urgent information, to avoid problems         |
+| `CAUTION`   | Red    | Risks or negative outcomes of an action       |
+
+Leave a blank line between callouts, or they merge into one. Inside a callout,
+use a bare `>` line to separate paragraphs, lists and code blocks. Blockquotes
+without a `[!TYPE]` marker render as normal quotes.
+
+The code is in:
+
+- `layouts/_default/_markup/render-blockquote.html`: the HTML (a Hugo blockquote
+  render hook)
+- `assets/css/extended/callout.css`: the colors and styling
+
 ## Sync
 
+Copy `.env.example` to `.env` and set `SYNC_HOST` (an SSH config alias or
+`user@host`) and `SYNC_PATH` (the remote directory). `.env` is not committed.
+
 ```bash
-rsync -avv public/ balancar:/var/www/www.uberhip.com/
+just sync-dryrun # build, then show what would be transferred
+just sync        # build, then rsync public/ to the remote host
 ```
+
+Files removed from the site stay on the remote host. To delete them, pass
+`--delete`, but check `just sync-dryrun --delete` first: it removes anything in
+the remote directory that isn't part of the generated site.
 
 ## Releases
 
