@@ -13,15 +13,15 @@ params:
     Title: Hi there 👋
     Content: |
       Welcome to my website. My name is Austin Godber.  I am a Software Engineer
-      and Site Reliability Engineer. I currently build and manage
-      [petabyte scale distributed systems](https://github.com/terascope/teraslice/)
-      for [Terascope](https://terascope.io). I have a bachelors in
+      and Site Reliability Engineer Manager. I currently build and manage
+      [on-prem petabyte scale distributed systems](https://github.com/terascope/teraslice/)
+      for [Terascope](https://terascope.io). I have a bachelors degree in
       [Physics from Arizona State University](https://physics.asu.edu).  I have
       worked on DARPA sponsored computer security projects, helped start a
       Municipal WiFi company, assisted NASA's Mars Spaceflight Facility in
       surviving the Slashdot effect, wrangled virtual penguins for JumpBox,
       operated cameras on NASA's [MER](http://pancam.sese.asu.edu/index.html) and
-      [MSL Mars](https://science.nasa.gov/mission/msl-curiosity/) rovers and now
+      [MSL Mars](https://science.nasa.gov/mission/msl-curiosity/) rovers.
 
   socialIcons:
     - name: "Email"

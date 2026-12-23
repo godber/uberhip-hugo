@@ -1,0 +1,14 @@
+.callout {
+  --callout: #3b82f6;
+  margin: 20px 0;
+  padding: 12px 16px;
+  border-inline-start: 4px solid var(--callout);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--callout) 10%, transparent);
+}
+.callout-tip { --callout: #22c55e; }
+.callout-important { --callout: #a855f7; }
+.callout-warning { --callout: #f59e0b; }
+.callout-caution { --callout: #ef4444; }
+.post-content .callout-title { margin-bottom: 6px; font-weight: 700; color: var(--callout); }
+.post-content .callout > :last-child { margin-bottom: 0; }
