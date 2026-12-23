@@ -1,3 +1,4 @@
+set dotenv-load
 set positional-arguments
 
 # List available recipes
@@ -38,3 +39,11 @@ serve *args:
 # Build the production site into public/, same as CI; extra args go to hugo, e.g. just build --cleanDestinationDir
 build *args:
     hugo --minify "$@"
+
+# Build the site and rsync it to the host in .env; extra args go to rsync, e.g. just sync --delete
+sync *args: (build "--cleanDestinationDir")
+    rsync -avz "$@" public/ "${SYNC_HOST:?set SYNC_HOST in .env}:${SYNC_PATH:?set SYNC_PATH in .env}/"
+
+# Show what sync would transfer without changing the remote; takes the same extra args
+sync-dryrun *args:
+    @just sync --dry-run "$@"
