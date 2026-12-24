@@ -17,7 +17,8 @@ Each demo page includes some description, but those are 100% LLM generated.
 
 > [!WARNING] LLM Usage Notice
 > The text of this blog post was written by me, the code and demos were built
-> with help from LLM coding agents.
+> with help from LLM coding agents.  I did add spelling and light grammar fixes
+> via LLM on [commit `6c527da`](https://github.com/godber/uberhip-hugo/commit/6c527da2b058e9a312b256383459485888956533).
 
 A brief aside on earlier projects in this space that I haven't posted about yet.
 One was to visualize the RGB color space of an image.  I called this a Tristogram and an early
