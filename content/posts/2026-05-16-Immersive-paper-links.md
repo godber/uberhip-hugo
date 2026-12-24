@@ -1,13 +1,14 @@
 ---
-title: "2026 05 16 Immersive Paper Links"
+title: "Immersive Paper Links - 2026-05-16"
 date: 2026-05-16T17:24:38-07:00
 draft: false
 ---
 
-This [YouTube Video by Bilawal Sidhu](https://www.youtube.com/watch?v=KWXuxfdZhwk)
-starts off with an overview of tradiaiontl Structure From Motion but then wraps up
-with a great batch of recent advancements in that technology.  I wanted
-to save those links for myself, so here they are:
+This [YouTube Video by Bilawal
+Sidhu](https://www.youtube.com/watch?v=KWXuxfdZhwk) starts off with an overview
+of traditional Structure From Motion but then wraps up with a great batch of
+recent advancements in that technology. I wanted to save those links for myself,
+so here they are:
 
 * MegaDepth-X (April 2026, Cornell): https://megadepth-x.github.io/
 * Building Rome in a Day (2009): https://grail.cs.washington.edu/rome/
