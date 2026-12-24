@@ -10,5 +10,5 @@
 .callout-important { --callout: #a855f7; }
 .callout-warning { --callout: #f59e0b; }
 .callout-caution { --callout: #ef4444; }
-.post-content .callout-title { margin-bottom: 6px; font-weight: 700; color: var(--callout); }
+.post-content .callout > .callout-title { margin-bottom: 6px; font-weight: 700; color: var(--callout); }
 .post-content .callout > :last-child { margin-bottom: 0; }
